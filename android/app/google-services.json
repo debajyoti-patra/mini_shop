@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "649076064955",
+    "project_id": "minishop-12605",
+    "storage_bucket": "minishop-12605.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649076064955:android:b4414542c87080c9f9df9e",
+        "android_client_info": {
+          "package_name": "com.example.mini_shop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMja5OjDH_C-fT2iATgwB5DvMu3KQqDhE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
