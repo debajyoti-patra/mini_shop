@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/app_user.dart';
 import 'api_service.dart';
 
@@ -13,7 +14,10 @@ class AuthService {
     final user = AppUser.fromJson(data);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_tokenKey, user.token);
-    await prefs.setString(_userKey, '${user.id}|${user.username}|${user.firstName}|${user.lastName}');
+    await prefs.setString(
+      _userKey,
+      '${user.id}|${user.username}|${user.firstName}|${user.lastName}',
+    );
     return user;
   }
 
@@ -24,7 +28,13 @@ class AuthService {
     if (token == null || raw == null) return null;
     final parts = raw.split('|');
     if (parts.length < 4) return null;
-    return AppUser(id: int.tryParse(parts[0]) ?? 0, username: parts[1], firstName: parts[2], lastName: parts[3], token: token);
+    return AppUser(
+      id: int.tryParse(parts[0]) ?? 0,
+      username: parts[1],
+      firstName: parts[2],
+      lastName: parts[3],
+      token: token,
+    );
   }
 
   Future<void> logout() async {

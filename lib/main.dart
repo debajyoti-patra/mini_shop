@@ -1,6 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mini_shop/firebase_options.dart';
 
 import 'controllers/auth_bloc.dart';
 import 'controllers/cart_cubit.dart';
@@ -14,11 +16,13 @@ import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await NotificationService.initialize();
   final api = ApiService();
   final authService = AuthService(api);
   final cartStorage = CartStorage();
   await cartStorage.init();
-  await NotificationService.initialize();
+
   runApp(
     MiniShopApp(api: api, authService: authService, cartStorage: cartStorage),
   );
@@ -58,7 +62,7 @@ class MiniShopApp extends StatelessWidget {
           designSize: const Size(390, 844),
           minTextAdapt: true,
           splitScreenMode: true,
-          builder: (_, __) => MaterialApp.router(
+          builder: (_, _) => MaterialApp.router(
             title: 'MiniShop',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,

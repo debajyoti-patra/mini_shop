@@ -55,10 +55,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       await context.read<CartCubit>().clear();
       if (mounted) context.go('/success', extra: orderId);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Could not submit order. Please retry. $e')),
         );
+      }
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

@@ -1,5 +1,11 @@
 class AppUser {
-  const AppUser({required this.id, required this.username, required this.firstName, required this.lastName, required this.token});
+  const AppUser({
+    required this.id,
+    required this.username,
+    required this.firstName,
+    required this.lastName,
+    required this.token,
+  });
   final int id;
   final String username;
   final String firstName;

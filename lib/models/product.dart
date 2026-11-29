@@ -1,5 +1,17 @@
 class Product {
-  const Product({required this.id, required this.title, required this.description, required this.price, required this.discountPercentage, required this.rating, required this.stock, required this.thumbnail, required this.images, required this.category, required this.brand});
+  const Product({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.price,
+    required this.discountPercentage,
+    required this.rating,
+    required this.stock,
+    required this.thumbnail,
+    required this.images,
+    required this.category,
+    required this.brand,
+  });
   final int id;
   final String title, description, thumbnail, category, brand;
   final double price, discountPercentage, rating;
